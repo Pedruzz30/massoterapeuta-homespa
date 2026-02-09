@@ -1,0 +1,1115 @@
+
+:root {
+    --bronze: #B09074;
+    --marrom-escuro: #5D3A1A;
+   --primary-color: #FAF9F6;
+    --secondary-color: #DFC8BC;
+    --text-color: #4A4A4A;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    
+}
+
+.logo-img {
+    /* Define uma largura máxima para o logo (ajuste conforme seu design) */
+    width: 150px; 
+    
+    /* Garante que a altura se ajuste proporcionalmente para não distorcer */
+    height: auto; 
+    
+    /* Garante que a imagem se comporte como um bloco para controle de margens */
+    display: block; 
+    
+}
+
+html {
+    text-align: center;
+    font-family: poppins, 'Segoe UI', sans-serif;
+}
+
+.navbar-spa {
+    /* Degradê do marrom escuro para o bronze, como na imagem */
+    background: var(--primary-color);
+    padding: 15px 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.nav-content {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between; /* Logo de um lado, links do outro */
+    align-items: center;
+}
+
+.nav-logo img {
+    height: 140px; 
+    /* Remova a linha do filter que estava aqui */
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-color); /* Branco levemente transparente */
+    text-decoration: none;
+    font-family: 'Cinzel', serif; /* Fonte elegante estilo Spa */
+    font-size: 16px;
+    letter-spacing: 1px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Efeito da linha embaixo ao passar o mouse (igual à imagem) */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color:var(--text-color);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after, 
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--text-color);
+}
+
+/* Responsividade para celular */
+@media (max-width: 768px) {
+    .nav-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+header{
+    padding-top: calc(50px + 1rem + 2px);
+}
+
+h1{
+    margin-top: 100px;
+    font-size: 3.75rem;
+    font-weight: bold;
+    line-height: 1.2em;
+}
+
+h1 + p{
+    width: 800px;
+    margin: 35px auto;
+}
+
+.p1 , .p2 {
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+} 
+
+
+#cta-button{
+    text-decoration: none;
+    text-transform: uppercase;
+    background: linear-gradient(to right,var(--primary-color), var(--secondary-color));
+    display: inline-block;
+    padding: 1em 3em;
+    font-weight: 600;
+    border-radius: 1000px;
+    transition: 150ms ease;
+    color: var(--marrom-escuro); /* Altera a cor do texto para marrom escuro */
+}
+
+#cta-button:hover{
+   scale: 1.1;
+}
+
+.meu-botao-principal {
+    text-decoration: none;
+    text-transform: uppercase;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    display: inline-block;
+    padding: 1em 3em;
+    font-weight: 600;
+    border-radius: 1000px;
+    transition: 150ms ease;
+    margin-top: 20px;
+    color: var(--marrom-escuro);
+}
+
+.meu-botao-principal:hover {
+    scale: 1.1;
+}
+.video-player{
+   margin-top: 30px;
+   width: min(1100px, 100%);
+   aspect-ratio: 16 / 9;
+   border-radius: 15px;
+}
+
+.products-container{
+    margin-top: 30px;
+}
+
+.item{
+    box-sizing: border-box;
+    background-color: gray;
+    width: 300px;
+    height: 300px;
+    display: inline-block;
+    margin: 0 20px;
+    margin-bottom: 20px;
+    align-content: center;
+    padding: 20px;
+    border-radius: 30px;
+}
+
+.item > h2{
+    margin-bottom: 10px;
+}
+
+.item:first-child{
+   border: 1px solid black;
+}
+
+.item:nth-child(2){
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.item:last-child{
+    background-color: black;
+    color: white;
+}
+
+form {
+    margin-top: 30px;
+}
+
+input {
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 15px;
+    font: inherit;
+    border-radius: 30px;
+}
+
+input[type="text"], input[type="Senha"] {
+    padding: 5px 20px;
+    width: 400px;
+    height: 50px;
+    border: none;
+    background-color: #EBEDF5;
+    border-radius: 30px;
+}
+
+input[type="Submit"], input[type="Entrar"] {
+    background-color: rgb(6, 103, 248);
+    color: white;
+    border: none;
+    width: 200px;
+    padding: 10px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 150ms ease;
+}
+
+.img-slogan {
+    margin-top: 30px;
+    width: min(600px, 100%);
+    border-radius: 15px;
+    
+
+}
+  
+.bloco-meio {
+  background: var(--primary-color);
+  min-height: 100vh; 
+  margin: 0 auto;
+  color: var(--text-color);
+  
+}
+
+.bloco-meio2 {
+  background: var(--secondary-color);
+  min-height: 100vh; 
+  margin: 0 auto;
+  color: rgb(0, 0, 0);
+  
+}
+
+body {
+     background: var(--primary-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+p {
+    font-size: 1.25rem;
+    line-height: 1.6em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px auto;
+
+}
+
+.img-ap {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    width: 1024px;  
+    height: 768px; 
+    margin: 0 auto;
+   
+
+}
+
+/* 1. Estilo para o Contêiner Principal dos Cards */
+/* Se você tiver vários "servico-item", o container principal precisa do Flexbox */
+.apresentacao-servicos { /* Supondo que este é o div pai que agrupa todos os servico-item */
+    display: flex;
+    justify-content: center; /* Centraliza os cards no meio da página */
+    gap: 25px; /* Espaçamento entre cada card de serviço */
+    flex-wrap: wrap; /* Permite que os cards se empilhem em telas pequenas */
+    padding: 20px;
+}
+
+/* 2. Estilo para o Card Individual */
+.servico-item {
+    width: 300px; /* Largura ideal para um card de serviço */
+    text-align: center; /* Centraliza o texto (h3 e p) */
+    border: 1px solid #eee; /* Borda sutil para dar um destaque */
+    border-radius: 10px; /* Cantos arredondados */
+    padding-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra suave para efeito 3D */
+}
+
+/* 3. Estilo para a Imagem Dentro do Card */
+.servico-item img {
+    /* Define que a imagem ocupe 100% da largura do card */
+    width: 100%; 
+    /* Ajusta a altura proporcionalmente para evitar que a imagem fique esticada */
+    height: auto; 
+    /* Corta os cantos da imagem (somente a parte superior) */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    
+    /* Se você quiser que todas as imagens tenham exatamente a mesma altura (ex: 200px), use: */
+    /*
+    height: 200px;
+    object-fit: cover; 
+    */
+}
+
+/* 4. Estilo para o Título */
+.servico-item h3 {
+    margin-top: 15px;
+    color: #333;
+}
+
+/* CSS */
+.card-fundo {
+    /* Define o link da imagem de fundo */
+   
+    
+    /* Garante que a imagem preencha toda a área do card sem se repetir */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    
+    height: 300px; 
+}
+
+.card-fundo{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    width: 800px;  /* Largura igual */
+    height: 600px; /* Altura igual */
+    margin: 0 auto;
+
+}
+
+ 
+ul {
+  list-style: none;
+}
+
+.example-2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.example-2 .icon-content {
+  margin: 0 10px;
+  position: relative;
+}
+.example-2 .icon-content .tooltip {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  opacity: 0;
+  visibility: hidden;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.example-2 .icon-content:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+  top: -50px;
+}
+.example-2 .icon-content a {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: #4d4d4d;
+ background: #ffffff;
+  transition: all 0.3s ease-in-out;
+}
+.example-2 .icon-content a:hover {
+  box-shadow: 3px 2px 45px 0px rgb(0 0 0 / 12%);
+}
+.example-2 .icon-content a svg {
+  position: relative;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+}
+.example-2 .icon-content a:hover {
+  color: white;
+}
+.example-2 .icon-content a .filled {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background-color: #000;
+  transition: all 0.3s ease-in-out;
+}
+.example-2 .icon-content a:hover .filled {
+  height: 100%;
+}
+
+.example-2 .icon-content a[data-social="whatsapp"] .filled,
+.example-2 .icon-content a[data-social="whatsapp"] ~ .tooltip {
+  background-color: #128c7e;
+}
+
+.example-2 .icon-content a[data-social="facebook"] .filled,
+.example-2 .icon-content a[data-social="facebook"] ~ .tooltip {
+  background-color: #3b5998;
+}
+.example-2 .icon-content a[data-social="instagram"] .filled,
+.example-2 .icon-content a[data-social="instagram"] ~ .tooltip {
+  background: linear-gradient(
+    45deg,
+    #405de6,
+    #5b51db,
+    #b33ab4,
+    #c135b4,
+    #e1306c,
+    #fd1f1f
+  );
+}
+.example-2 .icon-content a[data-social="youtube"] .filled,
+.example-2 .icon-content a[data-social="youtube"] ~ .tooltip {
+  background-color: #ff0000;
+}
+
+.card-container {
+  width: 260px;
+  background: linear-gradient(
+    to top right,
+    var(--primary-color),
+    var(--primary-color), 40%,
+    var(--secondary-color) 65%,
+    var(--secondary-color) 100%
+  );
+  padding: 4px;
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+}
+.card-container .title-card {
+  display: flex;
+  align-items: center;
+  padding: 16px 18px;
+  justify-content: space-between;
+  color: white;
+}
+.card-container .title-card p {
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+  text-shadow: 2px 2px 6px #2975ee;
+}
+
+.card-container .card-content {
+  width: 100%;
+  height: 100%;
+  background-color: var(--secondary-color);
+  border-radius: 30px;
+  color: white;
+  font-size: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card-container .card-content .title {
+  font-weight: 600;
+  color: #5e5d5d;
+}
+.card-container .card-content .plain :nth-child(1) {
+  font-size: 36px;
+  color: #fff;
+}
+.card-container .card-content .card-btn {
+  background: linear-gradient(
+    4deg,
+    var(--primary-color),
+    var(--secondary-color) 40%,
+    var(--primary-color) 65%,
+    var(--secondary-color) 100%
+  );
+  padding: 8px;
+  border: none;
+  width: 100%;
+  border-radius: 8px;
+  color: white;
+  font-size: 12px;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.6);
+}
+.card-container .card-content .card-btn:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px #fff;
+  transform: scale(1.03);
+}
+.card-container .card-content .card-btn:active {
+  transform: scale(1);
+}
+
+.cards-em-linha {
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+    width: 800px;  
+    height: auto; 
+    margin: 0 auto;
+}
+
+.agendar {
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+} 
+
+/* 1. Estilização do Contêiner Principal para Alinhamento */
+.clientes {
+    /* Ativa o Flexbox para alinhar as imagens horizontalmente */
+    display: flex; 
+    
+    /* Centraliza o bloco de imagens no contêiner pai */
+    justify-content: center; 
+    
+    /* Adiciona um espaço entre as imagens */
+    gap: 20px; 
+    
+    /* Permite que as imagens quebrem para a linha de baixo em telas pequenas */
+    flex-wrap: wrap; 
+    
+    /* Adiciona um espaçamento interno para não colar nas bordas da página */
+    padding: 20px; 
+}
+
+/* 2. Estilização das Imagens Individuais */
+.clientes img {
+    /* Define uma largura máxima para cada imagem (ajuste este valor) */
+    width: 200px; 
+    
+    /* ESSENCIAL: Mantém a proporção original da imagem (evita que fique esticada) */
+    height: auto; 
+    
+    /* Opcional: Para uniformidade, force uma altura e use object-fit: cover */
+    /*
+    height: 200px; 
+    object-fit: cover; 
+    */
+
+    /* Estilização extra para dar um toque profissional */
+    border-radius: 8px; /* Cantos levemente arredondados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+}
+
+/* 3. Ajuste para Telas Pequenas (Responsividade) */
+@media screen and (max-width: 768px) {
+    /* Em telas menores, podemos aumentar um pouco a largura para preencher melhor */
+    .colaborador img {
+        width: 30%; 
+    }
+}
+
+/* Container principal */
+.faq-container {
+  max-width: 600px;
+  margin: 50px auto;
+  font-family: "Georgia", serif; /* Fonte elegante similar à imagem */
+}
+
+/* Estilo de cada caixa */
+.faq-item {
+  background-color: #fff;
+  border: 1px solid #8b5e3c; /* Cor da borda marrom suave */
+  border-radius: 15px; /* Bordas arredondadas */
+  margin-bottom: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Estilo do cabeçalho (Pergunta) */
+summary {
+  padding: 20px;
+  list-style: none; /* Remove a setinha padrão do navegador */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 22px;
+  color: #5d3a1a; /* Cor do texto */
+}
+
+/* Remove a seta padrão no Chrome/Safari */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Ícone de + */
+.icon {
+  font-size: 24px;
+  font-weight: lighter;
+  color: #8b5e3c;
+}
+
+/* Estilo do conteúdo (Resposta) */
+.content {
+  padding: 0 20px 20px 20px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Efeito visual quando a caixa está aberta */
+details[open] {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Opcional: faz o + girar quando abre */
+details[open] .icon {
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+/* Configurações Gerais da Seção */
+.benefits-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 80px 10%;
+  background-color: #f2f7f6; /* Cor de fundo clarinha da imagem */
+  font-family: 'Georgia', serif;
+  gap: 50px;
+}
+
+/* Estilo do Lado Esquerdo */
+.benefits-text {
+  flex: 1;
+}
+
+.subtitle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.line {
+  width: 50px;
+  height: 1px;
+  background-color: #b09074; /* Cor bronze/marrom */
+}
+
+.subtitle {
+  color: #b09074;
+  font-size: 18px;
+  text-transform: capitalize;
+}
+
+.benefits-text h2 {
+  color: #5d3a1a;
+  font-size: 32px;
+  max-width: 400px;
+  line-height: 1.3;
+}
+
+/* Estilo do Lado Direito (Cards) */
+.benefits-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.benefit-card {
+  background-color: transparent;
+  border: 1px solid #b09074; /* Borda fina bronze */
+  border-radius: 20px; /* Bordas bem arredondadas */
+  padding: 25px 30px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+/* Hover opcional para dar interatividade */
+.benefit-card:hover {
+  background-color: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.number {
+  font-size: 16px;
+  color: #b09074;
+  margin-right: 40px; /* Espaço após o número */
+  opacity: 0.7;
+}
+
+.text {
+  font-size: 28px; /* Texto grande como na imagem */
+  color: #5d3a1a;
+  flex-grow: 1;
+  text-align: center; /* Centraliza o texto no card */
+}
+
+/* Responsividade para Celular */
+@media (max-width: 768px) {
+  .benefits-section {
+    flex-direction: column;
+    padding: 40px 5%;
+  }
+  
+  .text {
+    font-size: 22px;
+  }
+}
+
+#header-home {
+    /* Substitua 'imagens/fundo-relaxante.jpg' pelo nome do seu arquivo */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.2)), 
+                      url('imagens/spa.jpg');
+    
+    background-size: cover;        /* Faz a imagem ocupar todo o espaço */
+    background-position: center;    /* Centraliza a imagem */
+    padding: 80px 20px;            /* Dá um respiro interno para o conteúdo */
+    border-radius: 0 ;  /* Opcional: arredonda as pontas de baixo como os seus cards */
+    text-align: center;            /* Garante que o conteúdo fique centralizado */
+}
+
+/* Ajuste para o parágrafo dentro do header não ficar muito largo */
+#header-home p.p1 {
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+/* Configuração da Página */
+.about-page {
+    background-color: #f4f4f4; /* Fundo cinza claro da imagem */
+    padding: 60px 20px;
+    font-family: 'Playfair Display', serif; /* Fonte elegante */
+}
+
+.about-card {
+    background: white;
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    display: flex;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.about-card.reversed {
+    flex-direction: row-reverse; /* Inverte a posição na segunda seção */
+}
+
+/* Imagens */
+.card-image {
+    flex: 1;
+    position: relative;
+    min-height: 400px;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Overlay com o nome (estilo da imagem) */
+.image-overlay {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+.image-overlay h2 span {
+    font-size: 3rem;
+    font-style: italic;
+    color: #dfc8bc; /* Tom rosado suave da imagem */
+}
+
+/* Conteúdo do Texto */
+.card-content {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.subtitle {
+    color: #B09074;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+/* Lista de Diferenciais e Bio */
+.benefit-list, .bio-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.benefit-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+.bio-box {
+    background: #dfc8bc; /* Cor bronze suave do quadro de texto */
+    padding: 30px;
+    border-radius: 20px;
+    color: white;
+    margin-top: 20px;
+}
+
+.bio-box li {
+    margin-bottom: 10px;
+}
+
+/* Responsividade para Celular */
+@media (max-width: 768px) {
+    .about-card, .about-card.reversed {
+        flex-direction: column;
+    }
+    .card-content {
+        padding: 30px;
+    }
+}
+
+.contato-container {
+    padding: 60px 20px;
+    background-color: #faf9f6; /* Fundo levemente creme */
+    display: flex;
+    justify-content: center;
+}
+
+.form-wrapper {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+.form-wrapper h2 {
+    color: #5d3a1a;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+}
+
+.form-spa {
+    text-align: left;
+    margin-top: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    color: #B09074;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #B09074;
+}
+
+.btn-enviar {
+    width: 100%;
+    background: #B09074;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-enviar:hover {
+    background: #5d3a1a;
+}
+
+.tecnicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 50px;
+    background-color: #faf9f6;
+}
+
+.card-tecnica {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.card-tecnica:hover {
+    transform: translateY(-10px); /* O card "flutua" ao passar o mouse */
+}
+
+.foto-tecnica {
+    position: relative;
+    height: 200px;
+}
+
+.foto-tecnica img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.duracao {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(176, 144, 116, 0.9); /* Bronze da logo */
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.info-tecnica {
+    padding: 25px;
+}
+
+.info-tecnica h3 {
+    color: #5d3a1a;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+}
+
+.lista-beneficios {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    font-size: 14px;
+    color: #888;
+}
+
+.btn-agendar-card {
+    background: none;
+    border: 1px solid #B09074;
+    color: #B09074;
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-agendar-card:hover {
+    background: #B09074;
+    color: white;
+}
+
+/* Fundo da seção com o tom bronze da imagem */
+.secao-tecnicas {
+    background-color:var(--secondary-color); 
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.titulo-pagina {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 50px;
+}
+
+.container-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Para celular os cards ficarem um embaixo do outro */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* O Segredo dos Cards Arredondados */
+.card-viva {
+    background-color: #fffaf5; /* Tom off-white do interior do card */
+    width: 320px;
+    border-radius: 40px; /* Bordas bem redondas como na foto */
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card-viva:hover {
+    transform: translateY(-10px);
+}
+
+.topo-card {
+    position: relative;
+    padding: 15px; /* Espaço para a imagem não encostar na borda */
+}
+
+.topo-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 30px; /* Arredonda a foto dentro do card */
+}
+
+.badge-tempo {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: rgba(93, 58, 26, 0.8); /* Marrom escuro da logo */
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.corpo-card {
+    padding: 10px 30px 40px;
+}
+
+.corpo-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.corpo-card p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.icones-beneficio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* Estilo do Botão "Agendar Técnica" */
+.botao-agendar {
+    background: none;
+    border: 1.5px solid #B09074;
+    color: #B09074;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.botao-agendar:hover {
+    background: #B09074;
+    color: white;
+}

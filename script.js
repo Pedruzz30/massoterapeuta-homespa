@@ -1,49 +1,59 @@
+const WHATSAPP_PHONE = "5524999979286";
 
-function showBenefit(title, description, imageUrl) {
-  // Seleciona os elementos da esquerda
-  const displayTitle = document.getElementById('display-title');
-  const displayText = document.getElementById('display-text');
-  const displayImg = document.getElementById('display-img');
-
-  // Atualiza o conteúdo com efeito visual simples
-  displayTitle.innerText = title;
-  displayText.innerText = description;
-  
-  // Atualiza a imagem e a torna visível
-  displayImg.src = imageUrl;
-  displayImg.style.display = 'block';
-
-  // Opcional: Adiciona uma pequena animação de fade-in
-  const contentArea = document.getElementById('dynamic-content');
-  contentArea.style.opacity = 0;
-  setTimeout(() => {
-    contentArea.style.opacity = 1;
-  }, 100);
+/**
+ * Monta um link de WhatsApp com texto codificado para envio.
+ * @param {string} message - Mensagem final que será enviada no WhatsApp.
+ * @returns {string} URL pronta para abrir no WhatsApp.
+ */
+function buildWhatsAppUrl(message) {
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * Redireciona para o WhatsApp com uma mensagem pronta baseada na técnica escolhida.
+ * @param {string} technique - Nome da técnica selecionada pelo usuário.
+ */
+function enviarWhatsAppTecnica(technique) {
+  const selectedTechnique = (technique || "Massagem").trim();
+  const message = `Olá, Carla! Gostaria de agendar a técnica *${selectedTechnique}* que vi no site.`;
+  window.open(buildWhatsAppUrl(message), "_blank");
+}
+
+/**
+ * Valida os campos do formulário e redireciona para o WhatsApp com os dados preenchidos.
+ */
 function enviarWhatsApp() {
-    // 1. Coloque o SEU número de telefone aqui (com código do país e DDD)
-    // Exemplo: 55 (Brasil) + 11 (SP) + número
-    const meuNumero = "5511999999999"; 
+  const nameInput = document.getElementById("nome");
+  const serviceInput = document.getElementById("servico");
+  const notesInput = document.getElementById("mensagem");
+  const phoneInput = document.getElementById("whatsapp");
 
-    // 2. Pegar os valores que o cliente digitou
-    const nome = document.getElementById('nome').value;
-    const servico = document.getElementById('servico').value;
-    const mensagem = document.getElementById('mensagem').value;
+  const name = nameInput?.value.trim();
+  const service = serviceInput?.value;
+  const notes = notesInput?.value.trim() || "Sem observações.";
+  const phone = phoneInput?.value.trim();
 
-    // 3. Validar se o nome foi preenchido
-    if (nome === "") {
-        alert("Por favor, preencha seu nome.");
-        return;
-    }
+  if (!name) {
+    alert("Por favor, informe seu nome.");
+    nameInput?.focus();
+    return;
+  }
 
-    // 4. Montar a mensagem personalizada
-    const texto = `Olá, Carla! Meu nome é *${nome}*.\n\nGostaria de agendar uma: *${servico}*.\n\n_Observações: ${mensagem}_`;
+  const onlyDigitsPhone = (phone || "").replace(/\D/g, "");
+  if (onlyDigitsPhone.length < 10 || onlyDigitsPhone.length > 11) {
+    alert("Por favor, informe um WhatsApp válido com DDD.");
+    phoneInput?.focus();
+    return;
+  }
 
-    // 5. Codificar o texto para o link (transforma espaços em códigos que o navegador entende)
-    const textoCodificado = encodeURIComponent(texto);
+  // Mensagem final inclui os principais dados para facilitar o atendimento.
+  const message = [
+    "Olá, Carla!",
+    `Meu nome é *${name}*.`,
+    `Meu WhatsApp para retorno é: *${phone}*.`,
+    `Gostaria de agendar a técnica: *${service}*.`,
+    `Observações: _${notes}_`,
+  ].join("\n\n");
 
-    // 6. Abrir o WhatsApp
-    const url = `https://wa.me/${meuNumero}?text=${textoCodificado}`;
-    window.open(url, '_blank');
+  window.open(buildWhatsAppUrl(message), "_blank");
 }
